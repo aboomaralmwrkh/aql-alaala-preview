@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.3.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale.language' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<link expr:href='data:blog.canonicalUrl' rel='canonical'/>
+<b:if cond='data:view.isPost'>
+  <meta expr:content='data:post.title' property='og:title'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta content='article' property='og:type'/>
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <b:if cond='data:post.featuredImage'>
+    <meta expr:content='data:post.featuredImage' property='og:image'/>
+    <meta content='summary_large_image' name='twitter:card'/>
+  </b:if>
+  <b:if cond='data:post.snippets.short'>
+    <meta expr:content='data:post.snippets.short' property='og:description'/>
+  </b:if>
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "<data:post.title.escaped/>",
+    "datePublished": "<data:post.timestampISO8601/>",
+    "dateModified": "<data:post.timestampISO8601/>",
+    "inLanguage": "ar",
+    "author": {"@type": "Person", "name": "<data:post.author.name.escaped/>"},
+    "publisher": {"@type": "Organization", "name": "<data:blog.title.escaped/>"},
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "<data:blog.canonicalUrl/>"}
+    <b:if cond='data:post.featuredImage'>,"image": "<data:post.featuredImage/>"</b:if>
+  }
+  </script>
+<b:else/>
+  <meta expr:content='data:blog.title' property='og:title'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta content='website' property='og:type'/>
+  <meta content='summary' name='twitter:card'/>
+  <b:if cond='data:blog.metaDescription'>
+    <meta expr:content='data:blog.metaDescription' property='og:description'/>
+  </b:if>
+</b:if>
+<meta content='ar_EG' property='og:locale'/>
+<b:skin><![CDATA[
+:root{
+  --paper:#FBF8F2; --card:#FFFFFF; --ink:#171310; --ink-soft:#3A342E; --muted:#6E655C;
+  --line:#E6DED1; --accent:#B5341F; --accent-ink:#8E2716; --accent-soft:#F6E7E1;
+  --radius:14px; --radius-lg:22px;
+  --wrap:1180px; --measure:38rem;
+  --sans:"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:1.0625rem;line-height:1.95;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:1.15rem}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(251,248,242,.92);
+  backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--paper);
+  display:grid;place-items:center;font-size:1.05rem;font-weight:800}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);line-height:1.2}
+.nav{margin-inline-start:auto;display:flex;gap:.35rem;align-items:center}
+.nav a{padding:.5rem .7rem;border-radius:999px;font-size:.92rem;color:var(--ink-soft)}
+.nav a:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.nav a.cta{background:var(--ink);color:var(--paper)}
+.nav a.cta:hover{background:var(--accent)}
+
+/* hero */
+.hero{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;gap:1.4rem}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;
+  letter-spacing:.02em;color:var(--accent-ink);text-transform:none}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block}
+.hero h1{margin:.6rem 0 .7rem;font-size:clamp(1.85rem,6.4vw,3.15rem);line-height:1.32;font-weight:800;letter-spacing:-.015em}
+.hero p{margin:0;color:var(--ink-soft);font-size:1.02rem;max-width:34rem}
+.hero-media{border-radius:var(--radius-lg);overflow:hidden;background:#EFE8DC}
+.hero-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem;color:var(--muted);font-size:.85rem}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+
+/* section head */
+.sec-head{display:flex;align-items:baseline;gap:.8rem;margin:2.4rem 0 1.1rem}
+.sec-head h2{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+.sec-head .more{margin-inline-start:auto;font-size:.88rem;color:var(--accent-ink);font-weight:600}
+
+/* cards */
+.cards{display:grid;gap:1.15rem;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(23,19,16,.08)}
+.card-media img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#EFE8DC}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.card h3{margin:0;font-size:1.12rem;line-height:1.5;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.8;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{display:inline-block;padding:.18rem .6rem;border-radius:999px;background:var(--accent-soft);
+  color:var(--accent-ink);font-size:.74rem;font-weight:700}
+
+/* article */
+.article-head{padding:2rem 0 1.2rem}
+.crumbs{font-size:.8rem;color:var(--muted);display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.crumbs a:hover{color:var(--accent-ink)}
+.article-head h1{margin:.7rem 0 .8rem;font-size:clamp(1.75rem,5.6vw,2.85rem);line-height:1.34;
+  font-weight:800;letter-spacing:-.015em;max-width:44rem}
+.cover{margin:0 0 1.6rem;border-radius:var(--radius-lg);overflow:hidden;background:#EFE8DC}
+.cover img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cover figcaption{font-size:.8rem;color:var(--muted);padding:.6rem .2rem 0}
+.article-layout{display:grid;gap:2rem;padding-bottom:3rem}
+.post-body{max-width:var(--measure);font-size:1.06rem;line-height:1.98;color:var(--ink-soft)}
+.post-body > p{margin:0 0 1.15rem}
+.post-body h2{margin:2.2rem 0 .8rem;font-size:1.45rem;line-height:1.5;font-weight:800;color:var(--ink);
+  padding-inline-start:.7rem;border-inline-start:4px solid var(--accent)}
+.post-body h3{margin:1.6rem 0 .6rem;font-size:1.18rem;font-weight:800;color:var(--ink)}
+.post-body ul,.post-body ol{margin:0 0 1.2rem;padding-inline-start:1.4rem}
+.post-body li{margin:.35rem 0}
+.post-body ol > li::marker{color:var(--accent);font-weight:700}
+.post-body blockquote{margin:1.5rem 0;padding:.9rem 1.1rem;background:var(--accent-soft);
+  border-inline-start:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;color:var(--ink)}
+.post-body img{border-radius:var(--radius);margin:1.2rem 0}
+.post-body figure{margin:1.4rem 0}
+.post-body figcaption{font-size:.82rem;color:var(--muted);margin-top:.5rem}
+.post-body a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.post-body a:hover{background:var(--accent-soft)}
+.post-body code{background:#F1EADD;padding:.12em .35em;border-radius:6px;font-size:.92em;direction:ltr;unicode-bidi:embed}
+.post-body pre{background:#1D1915;color:#F5EFE4;padding:1rem;border-radius:var(--radius);overflow:auto;direction:ltr;text-align:left}
+.post-body pre code{background:none;padding:0;color:inherit}
+.post-body hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.post-body table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem}
+.post-body th,.post-body td{border:1px solid var(--line);padding:.55rem .7rem;text-align:start}
+
+/* sidebar */
+.side{display:flex;flex-direction:column;gap:1.2rem}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.1rem 1.15rem}
+.widget h3{margin:0 0 .7rem;font-size:.95rem;font-weight:800}
+.widget p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.85}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips a{padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--ink-soft)}
+.chips a:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+/* ads */
+.ad-slot{display:grid;place-items:center;min-height:260px;margin:1.6rem 0;border:1px dashed var(--line);
+  border-radius:var(--radius);background:#F6F1E7;color:#B3A897;font-size:.75rem;letter-spacing:.04em}
+.ad-slot[data-format="leaderboard"]{min-height:120px}
+@media(min-width:900px){.ad-slot{min-height:280px}.ad-slot[data-format="leaderboard"]{min-height:110px}}
+
+/* label + search */
+.page-head{padding:2.2rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.page-head h1{margin:0 0 .4rem;font-size:clamp(1.6rem,5vw,2.3rem);font-weight:800;letter-spacing:-.01em}
+.page-head p{margin:0;color:var(--muted)}
+.search-form{display:flex;gap:.6rem;margin:1.2rem 0 0;max-width:34rem}
+.search-form input{flex:1;padding:.8rem 1rem;border:1px solid var(--line);border-radius:999px;
+  font:inherit;background:var(--card);color:var(--ink)}
+.search-form button{padding:.8rem 1.2rem;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
+.search-form button:hover{background:var(--accent)}
+
+/* pagination */
+.pager{display:flex;gap:.6rem;justify-content:center;margin:2.4rem 0 3rem}
+.pager a,.pager span{padding:.6rem 1.05rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+.pager a:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);background:#F4EEE3;padding:2.4rem 0 2rem;margin-top:2rem}
+.footer-grid{display:grid;gap:1.4rem}
+.site-footer h4{margin:0 0 .5rem;font-size:.95rem;font-weight:800}
+.site-footer p,.site-footer a{font-size:.88rem;color:var(--muted);line-height:1.85}
+.site-footer a:hover{color:var(--accent-ink)}
+.copy{margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.78rem;color:#8B8175}
+
+/* desktop */
+@media(min-width:760px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .post-body{font-size:1.12rem}
+}
+@media(min-width:1000px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .article-layout{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+  .side{position:sticky;top:84px}
+  .hero{padding:3rem 0 2rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{position:static;display:inline-block;padding:.6rem 1rem;background:var(--ink);color:var(--paper);border-radius:8px;z-index:99}
+
+]]></b:skin>
+</head>
+<body>
+<a class='skip' href='#main-content'>تخطَّ إلى المحتوى</a>
+<header class='site-header'><div class='wrap header-in'>
+  <a class='brand' expr:href='data:blog.homepageUrl'><span class='mark'>ع</span><span><data:blog.title/><small>أدوات وتحديثات الذكاء الاصطناعي</small></span></a>
+  <nav class='nav'>
+    <a expr:href='data:blog.homepageUrl'>الرئيسية</a>
+    <a expr:href='data:blog.homepageUrl + &quot;search&quot;'>بحث</a>
+    <a class='cta' expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>عن المدونة</a>
+  </nav>
+</div></header>
+<main id='main-content'>
+<b:section class='main' id='main' showaddelement='false'>
+  <b:widget id='Blog1' locked='true' title='مشاركات المدونة' type='Blog' version='2'>
+    <b:includable id='main'>
+      <b:if cond='data:view.isMultipleItems'>
+        <b:if cond='data:view.isHomepage'>
+          <b:loop index='i' values='data:posts' var='post'>
+            <b:if cond='data:i == 0'>
+              <section class='hero'><div class='wrap hero-grid'>
+                <div>
+                  <div class='kicker'>أحدث مقال</div>
+                  <h1><a expr:href='data:post.url'><data:post.title/></a></h1>
+                  <p><b:eval expr='data:post.snippets.short'/></p>
+                  <div class='meta'>
+                    <span><data:post.date/></span><span class='dot'></span>
+                    <b:loop values='data:post.labels' var='label'><span class='chip'><data:label.name/></span></b:loop>
+                  </div>
+                </div>
+                <b:if cond='data:post.featuredImage'>
+                  <a class='hero-media' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='data:post.featuredImage'/></a>
+                </b:if>
+              </div></section>
+            </b:if>
+          </b:loop>
+        </b:if>
+        <div class='wrap'>
+          <b:if cond='data:view.isHomepage'>
+            <div class='ad-slot' data-format='leaderboard'>مساحة إعلان — فوق الطية</div>
+          </b:if>
+          <b:if cond='data:view.isLabelSearch'>
+            <div class='page-head'><h1>قسم: <data:view.search.label/></h1><p>كل المقالات في القسم ده</p></div>
+          </b:if>
+          <b:if cond='data:view.isSearch and not data:view.isLabelSearch'>
+            <div class='page-head'><h1>نتايج البحث</h1><p>عن: <data:view.search.query/></p>
+              <form class='search-form' expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'><input type='search' name='q' placeholder='ابحث في المدونة' aria-label='بحث'/><button type='submit'>ابحث</button></form>
+            </div>
+          </b:if>
+          <div class='cards'>
+            <b:loop index='j' values='data:posts' var='post'>
+              <b:if cond='not (data:view.isHomepage and data:j == 0)'>
+                <article class='card'>
+                  <b:if cond='data:post.featuredImage'>
+                    <a class='card-media' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/></a>
+                  </b:if>
+                  <div class='card-body'>
+                    <b:loop values='data:post.labels' var='label'><span class='chip'><data:label.name/></span></b:loop>
+                    <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+                    <p><b:eval expr='data:post.snippets.short'/></p>
+                    <div class='meta'><span><data:post.date/></span><span class='dot'></span><span><data:post.author.name/></span></div>
+                  </div>
+                </article>
+              </b:if>
+            </b:loop>
+          </div>
+          <b:if cond='data:olderPageUrl or data:newerPageUrl'>
+            <div class='pager'>
+              <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>أحدث ←</a></b:if>
+              <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>أقدم →</a></b:if>
+            </div>
+          </b:if>
+        </div>
+      <b:else/>
+        <b:loop values='data:posts' var='post'>
+          <article>
+            <div class='wrap'>
+              <div class='article-head'>
+                <nav class='crumbs'>
+                  <a expr:href='data:blog.homepageUrl'>الرئيسية</a><span>/</span>
+                  <b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a><span>/</span></b:loop>
+                  <span><data:post.title/></span>
+                </nav>
+                <b:loop values='data:post.labels' var='label'><div class='kicker'><data:label.name/></div></b:loop>
+                <h1><data:post.title/></h1>
+                <div class='meta'><span><data:post.date/></span><span class='dot'></span><span><data:post.author.name/></span></div>
+              </div>
+              <b:if cond='data:view.isPost and data:post.featuredImage'>
+                <figure class='cover'><img expr:alt='data:post.title' expr:src='data:post.featuredImage' fetchpriority='high'/></figure>
+              </b:if>
+              <div class='article-layout'>
+                <div>
+                  <b:if cond='data:view.isPost'><div class='ad-slot' data-format='leaderboard'>مساحة إعلان — أعلى المقال</div></b:if>
+                  <div class='post-body'><data:post.body/></div>
+                  <b:if cond='data:view.isPost'><div class='ad-slot'>مساحة إعلان — آخر المقال</div></b:if>
+                </div>
+                <aside class='side'>
+                  <div class='widget'><h3>عن المدونة</h3><p>شرح عملي بالعربي لأدوات الذكاء الاصطناعي، من غير حشو ومن غير مبالغة.</p></div>
+                  <div class='widget'><h3>الأقسام</h3><div class='chips'>
+                    <b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop>
+                  </div></div>
+                </aside>
+              </div>
+            </div>
+          </article>
+        </b:loop>
+      </b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</main>
+<footer class='site-footer'><div class='wrap'>
+  <div class='footer-grid'>
+    <div><h4><data:blog.title/></h4><p>مدونة عربية عن الذكاء الاصطناعي: أدوات مجرّبة، شرح عملي، وأخبار أسبوعية بشكل ينفع في شغلك.</p></div>
+    <div><h4>المدونة</h4><p><a expr:href='data:blog.homepageUrl'>الرئيسية</a><br/><a expr:href='data:blog.homepageUrl + &quot;search&quot;'>بحث</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>عن المدونة</a></p></div>
+    <div><h4>الأقسام</h4><p><a expr:href='data:blog.homepageUrl + &quot;search/label/أدوات&quot;'>أدوات</a><br/><a expr:href='data:blog.homepageUrl + &quot;search/label/برومبت&quot;'>برومبت</a><br/><a expr:href='data:blog.homepageUrl + &quot;search/label/صور&quot;'>صور</a></p></div>
+  </div>
+  <div class='copy'>© 2026 <data:blog.title/> — كل الحقوق محفوظة.</div>
+</div></footer>
+</body>
+</html>
