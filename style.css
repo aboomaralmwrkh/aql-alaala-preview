@@ -101,19 +101,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .chips a:hover{border-color:var(--accent);color:var(--accent-ink)}
 
 /* ads */
-.ad-slot{display:block;min-height:260px;margin:1.6rem 0;background:none;border:0}
-.ad-slot[data-format="leaderboard"]{min-height:120px}
-@media(min-width:900px){.ad-slot{min-height:280px}.ad-slot[data-format="leaderboard"]{min-height:110px}}
+.ad-slot{display:none;margin:1.2rem 0;background:none;border:0}
+.ad-slot:has(> *){display:block;min-height:280px}
+.ad-slot:has(> *)[data-format="leaderboard"]{min-height:110px}
+
 
 /* compact list */
-.list{display:grid;gap:.9rem;grid-template-columns:1fr;margin:0 0 1rem}
+.list{display:grid;gap:.85rem;grid-template-columns:1fr;margin:0 0 1rem}
 .list-item{display:flex;gap:.9rem;align-items:center;padding:.75rem;border:1px solid var(--line);
   border-radius:var(--radius);background:var(--card);transition:border-color .15s ease}
 .list-item:hover{border-color:var(--accent)}
 .list-item img{width:104px;height:68px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#EFE8DC}
 .list-item h3{margin:0;font-size:.98rem;line-height:1.5;font-weight:700}
 .list-item .meta{margin-top:.25rem;font-size:.76rem;gap:.4rem}
-@media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
+
 
 /* label + search */
 .page-head{padding:2.2rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
