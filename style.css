@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;
   letter-spacing:.02em;color:var(--accent-ink);text-transform:none}
 .kicker::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block}
-.hero h1{margin:.6rem 0 .7rem;font-size:clamp(1.85rem,6.4vw,3.15rem);line-height:1.32;font-weight:800;letter-spacing:-.015em}
+.hero h1{margin:.6rem 0 .7rem;font-size:clamp(1.6rem,4.6vw,2.5rem);line-height:1.36;font-weight:800;letter-spacing:-.015em;max-width:36rem;text-wrap:balance}
 .hero p{margin:0;color:var(--ink-soft);font-size:1.02rem;max-width:34rem}
 .hero-media{border-radius:var(--radius-lg);overflow:hidden;background:#EFE8DC}
 .hero-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -101,10 +101,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .chips a:hover{border-color:var(--accent);color:var(--accent-ink)}
 
 /* ads */
-.ad-slot{display:grid;place-items:center;min-height:260px;margin:1.6rem 0;border:1px dashed var(--line);
-  border-radius:var(--radius);background:#F6F1E7;color:#B3A897;font-size:.75rem;letter-spacing:.04em}
+.ad-slot{display:block;min-height:260px;margin:1.6rem 0;background:none;border:0}
 .ad-slot[data-format="leaderboard"]{min-height:120px}
 @media(min-width:900px){.ad-slot{min-height:280px}.ad-slot[data-format="leaderboard"]{min-height:110px}}
+
+/* compact list */
+.list{display:grid;gap:.9rem;grid-template-columns:1fr;margin:0 0 1rem}
+.list-item{display:flex;gap:.9rem;align-items:center;padding:.75rem;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--card);transition:border-color .15s ease}
+.list-item:hover{border-color:var(--accent)}
+.list-item img{width:104px;height:68px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#EFE8DC}
+.list-item h3{margin:0;font-size:.98rem;line-height:1.5;font-weight:700}
+.list-item .meta{margin-top:.25rem;font-size:.76rem;gap:.4rem}
+@media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
 
 /* label + search */
 .page-head{padding:2.2rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
