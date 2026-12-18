@@ -5,43 +5,10 @@
 <meta charset='UTF-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
-<link expr:href='data:blog.canonicalUrl' rel='canonical'/>
-<b:if cond='data:view.isPost'>
-  <meta expr:content='data:post.title' property='og:title'/>
-  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
-  <meta content='article' property='og:type'/>
-  <meta expr:content='data:blog.title' property='og:site_name'/>
-  <b:if cond='data:post.featuredImage'>
-    <meta expr:content='data:post.featuredImage' property='og:image'/>
-    <meta content='summary_large_image' name='twitter:card'/>
-  </b:if>
-  <b:if cond='data:post.snippets.short'>
-    <meta expr:content='data:post.snippets.short' property='og:description'/>
-  </b:if>
-  <script type='application/ld+json'>
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "<data:post.title.escaped/>",
-    "datePublished": "<data:post.timestampISO8601/>",
-    "dateModified": "<data:post.timestampISO8601/>",
-    "inLanguage": "ar",
-    "author": {"@type": "Person", "name": "<data:post.author.name.escaped/>"},
-    "publisher": {"@type": "Organization", "name": "<data:blog.title.escaped/>"},
-    "mainEntityOfPage": {"@type": "WebPage", "@id": "<data:blog.canonicalUrl/>"}
-    <b:if cond='data:post.featuredImage'>,"image": "<data:post.featuredImage/>"</b:if>
-  }
-  </script>
-<b:else/>
-  <meta expr:content='data:blog.title' property='og:title'/>
-  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
-  <meta content='website' property='og:type'/>
-  <meta content='summary' name='twitter:card'/>
-  <b:if cond='data:blog.metaDescription'>
-    <meta expr:content='data:blog.metaDescription' property='og:description'/>
-  </b:if>
-</b:if>
+<title><data:blog.pageTitle/></title>
+<link expr:href='data:blog.url.canonical' rel='canonical'/>
 <meta content='ar_EG' property='og:locale'/>
+<meta content='summary_large_image' name='twitter:card'/>
 <b:skin><![CDATA[
 :root{
   --paper:#FBF8F2; --card:#FFFFFF; --ink:#171310; --ink-soft:#3A342E; --muted:#6E655C;
@@ -210,6 +177,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <a class='brand' expr:href='data:blog.homepageUrl'><span class='mark'>ع</span><span><data:blog.title/><small>أدوات وتحديثات الذكاء الاصطناعي</small></span></a>
   <nav class='nav'>
     <a expr:href='data:blog.homepageUrl'>الرئيسية</a>
+    <a expr:href='data:blog.homepageUrl + &quot;p/tools.html&quot;'>أدوات</a>
+    <a expr:href='data:blog.homepageUrl + &quot;p/blog-page.html&quot;'>الكورس</a>
     <a expr:href='data:blog.homepageUrl + &quot;search&quot;'>بحث</a>
     <a class='cta' expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>عن المدونة</a>
   </nav>
@@ -292,6 +261,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
               <b:if cond='data:view.isPost and data:post.featuredImage'>
                 <figure class='cover'><img expr:alt='data:post.title' expr:src='data:post.featuredImage' fetchpriority='high'/></figure>
               </b:if>
+              <b:if cond='data:view.isPost'>
+              <script type='application/ld+json'>
+              {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": "<data:post.title.jsonEscaped/>",
+                "datePublished": "<data:post.date.iso8601/>",
+                "dateModified": "<data:post.lastUpdated.iso8601/>",
+                "inLanguage": "ar",
+                "author": {"@type": "Person", "name": "<data:post.author.name.jsonEscaped/>"},
+                "publisher": {"@type": "Organization", "name": "<data:blog.title.jsonEscaped/>"},
+                "mainEntityOfPage": {"@type": "WebPage", "@id": "<data:post.url.canonical/>"}<b:if cond='data:post.featuredImage'>,
+                "image": "<data:post.featuredImage/>"</b:if>
+              }
+              </script>
+              </b:if>
               <div class='article-layout'>
                 <div>
                   <b:if cond='data:view.isPost'><div class='ad-slot' data-format='leaderboard'><!-- كود الإعلان هنا --></div></b:if>
@@ -312,14 +297,90 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </b:includable>
   </b:widget>
 </b:section>
+<aside class='widget-band'><div class='wrap'>
+  <b:section class='side-grid' id='side' showaddelement='yes'>
+
+          <b:widget id='Label1' locked='true' title='التسميات' type='Label' version='2' visible='true'>
+
+              <b:widget-settings>
+          <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+          <b:widget-setting name='display'>LIST</b:widget-setting>
+          <b:widget-setting name='selectedLabelsList'/>
+          <b:widget-setting name='showType'>ALL</b:widget-setting>
+          <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+        </b:widget-settings>
+
+            </b:widget>
+
+          <b:widget id='PageList1' locked='true' title='' type='PageList' version='2' visible='true'>
+
+              <b:widget-settings>
+          <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"http://aql-alaala.blogspot.com/","position":0,"title":"الصفحة الرئيسية"}}]]></b:widget-setting>
+          <b:widget-setting name='homeTitle'>الصفحة الرئيسية</b:widget-setting>
+        </b:widget-settings>
+
+            </b:widget>
+
+          <b:widget id='BlogSearch1' locked='true' title='بحث هذه المدونة الإلكترونية' type='BlogSearch' version='2' visible='true'></b:widget>
+
+          <b:widget id='Profile1' locked='true' title='من أنا' type='Profile' version='2' visible='true'>
+
+              <b:widget-settings>
+          <b:widget-setting name='showaboutme'>true</b:widget-setting>
+          <b:widget-setting name='showlocation'>false</b:widget-setting>
+        </b:widget-settings>
+
+            </b:widget>
+
+          <b:widget id='BlogArchive1' locked='true' title='' type='BlogArchive' version='2' visible='true'>
+
+              <b:widget-settings>
+          <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+          <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+          <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+          <b:widget-setting name='monthPattern'>MMMM yyyy</b:widget-setting>
+          <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+          <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+          <b:widget-setting name='chronological'>false</b:widget-setting>
+          <b:widget-setting name='showPosts'>true</b:widget-setting>
+          <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+        </b:widget-settings>
+
+            </b:widget>
+
+          <b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2' visible='true'>
+
+              <b:widget-settings>
+          <b:widget-setting name='copyright'/>
+        </b:widget-settings>
+
+            </b:widget>
+
+          <b:widget id='ReportAbuse1' locked='true' title='' type='ReportAbuse' version='2' visible='true'></b:widget>
+  </b:section>
+</div></aside>
 </main>
 <footer class='site-footer'><div class='wrap'>
   <div class='footer-grid'>
     <div><h4><data:blog.title/></h4><p>مدونة عربية عن الذكاء الاصطناعي: أدوات مجرّبة، شرح عملي، وأخبار أسبوعية بشكل ينفع في شغلك.</p></div>
-    <div><h4>المدونة</h4><p><a expr:href='data:blog.homepageUrl'>الرئيسية</a><br/><a expr:href='data:blog.homepageUrl + &quot;search&quot;'>بحث</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>عن المدونة</a></p></div>
-    <div><h4>الأقسام</h4><p><a expr:href='data:blog.homepageUrl + &quot;search/label/أدوات&quot;'>أدوات</a><br/><a expr:href='data:blog.homepageUrl + &quot;search/label/برومبت&quot;'>برومبت</a><br/><a expr:href='data:blog.homepageUrl + &quot;search/label/صور&quot;'>صور</a></p></div>
+    <div><h4>المدونة</h4><p><a expr:href='data:blog.homepageUrl'>الرئيسية</a><br/><a expr:href='data:blog.homepageUrl + &quot;search&quot;'>بحث</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>من نحن</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>اتصل بنا</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/author.html&quot;'>الكاتب</a></p></div>
+    <div><h4>صفحات</h4><p><a expr:href='data:blog.homepageUrl + &quot;p/tools.html&quot;'>أدوات الذكاء الاصطناعي</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/blog-page.html&quot;'>الكورس</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/privacy.html&quot;'>سياسة الخصوصية</a><br/><a expr:href='data:blog.homepageUrl + &quot;p/terms.html&quot;'>الشروط والأحكام</a></p></div>
   </div>
   <div class='copy'>© 2026 <data:blog.title/> — كل الحقوق محفوظة.</div>
 </div></footer>
+<script>
+//<![CDATA[
+(function(){
+  var slots=document.querySelectorAll('.ad-slot');
+  function reveal(el){if(el.children.length){el.style.display='block';}}
+  if(window.CSS&&CSS.supports&&CSS.supports('selector(:has(*))')){return;}
+  for(var i=0;i<slots.length;i++){reveal(slots[i]);}
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(muts){for(var j=0;j<muts.length;j++){var t=muts[j].target;if(t.classList&&t.classList.contains('ad-slot')){reveal(t);}}});
+    for(var k=0;k<slots.length;k++){mo.observe(slots[k],{childList:true});}
+  }
+})();
+//]]>
+</script>
 </body>
 </html>
